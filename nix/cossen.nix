@@ -10,6 +10,7 @@
     google-chrome
     signal-desktop
     steam
+    stremio-linux-shell
   ];
 
   programs.home-manager.enable = true;

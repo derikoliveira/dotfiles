@@ -62,6 +62,9 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # Stremio's launcher is D-Bus activated; session D-Bus doesn't see home-manager profiles.
+  services.dbus.packages = [ pkgs.stremio-linux-shell ];
+
   environment.gnome.excludePackages = with pkgs; [ epiphany geary gnome-tour totem ];
 
   # GNOME defaults: no mouse acceleration, window buttons, extensions.

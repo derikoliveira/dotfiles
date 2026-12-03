@@ -24,6 +24,7 @@
     poetry
     signal-desktop
     sqlite
+    stremio-linux-shell
     uv
     vscode
     zed-editor
