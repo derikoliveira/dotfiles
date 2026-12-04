@@ -20,10 +20,12 @@
     (callPackage ./helium.nix { })
     jdk25
     libreoffice-qt
+    librewolf
     obsidian
     poetry
     signal-desktop
     sqlite
+    steam
     stremio-linux-shell
     uv
     vscode

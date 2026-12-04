@@ -11,7 +11,6 @@ user account exists, set the password manually:
 
 ```bash
 sudo passwd derik
-sudo passwd cossen
 ```
 
 ### Channels

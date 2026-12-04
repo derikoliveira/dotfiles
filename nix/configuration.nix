@@ -14,7 +14,6 @@
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
   home-manager.users.derik = import ./derik.nix;
-  home-manager.users.cossen = import ./cossen.nix;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -120,12 +119,6 @@
     description = "Derik";
     extraGroups = [ "networkmanager" "wheel" "docker" ];
     shell = pkgs.zsh;
-  };
-
-  users.users."cossen" = {
-    isNormalUser = true;
-    description = "Cossen";
-    extraGroups = [ "networkmanager" "wheel" ];
   };
 
   # Install firefox.
