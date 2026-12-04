@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   home.username = "derik";
   home.shellAliases = {
@@ -12,7 +12,17 @@
     claude-code
     codex
     dbeaver-bin
-    discord
+    # Discord 1.0.171 can't find its bundled modules unless build_info.json sets
+    # localModulesRoot, which nixpkgs doesn't. Remove once nixpkgs adds it.
+    (discord.override {
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          f=$out/opt/Discord/resources/build_info.json
+          ${lib.getExe jq} --arg m $out/opt/Discord/modules '.localModulesRoot = $m' $f > $f.tmp
+          mv $f.tmp $f
+        '';
+      });
+    })
     fd
     fnm
     gh
