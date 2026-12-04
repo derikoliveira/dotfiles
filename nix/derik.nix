@@ -5,6 +5,10 @@
     zed = "zeditor";
   };
   home.homeDirectory = "/home/derik";
+  # More threads for Steam's background Vulkan shader pre-compilation.
+  home.file.".local/share/Steam/steam_dev.cfg".text = ''
+    unShaderBackgroundProcessingThreads 8
+  '';
   home.packages = with pkgs; [
     awscli2
     bat
